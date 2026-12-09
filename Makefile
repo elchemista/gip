@@ -18,9 +18,12 @@ reference:
 	diff conformance/detached.json "$(EX_GIP)/test/vectors/detached.json"
 	cd "$(EX_GIP)" && mix format --check-formatted && mix test --warnings-as-errors --cover && mix run examples/federation.exs && mix run examples/http_websocket.exs
 
-.PHONY: quality spectre
+.PHONY: quality spectre grpc
 quality:
 	cd "$(EX_GIP)" && mix compile --warnings-as-errors && mix credo --strict && mix dialyzer && mix docs --warnings-as-errors
 
 spectre:
 	cd "$(EX_GIP)/examples/spectre" && mix test --warnings-as-errors && mix run demo.exs
+
+grpc:
+	cd "$(EX_GIP)/examples/grpc" && mix test --warnings-as-errors && mix run demo.exs

@@ -21,6 +21,8 @@ Implementations MUST accept only supported versions. Version 0.1 uses UTF-8 JSON
 
 The publisher supplies its identity, endpoint and binding, governance profile, authority mode and list of capabilities. Only the publisher can authorize execution at its boundary. The pair of capability ID and version MUST be unique within its manifest. The request names that pair as `id@version`. Input and output are absolute schema IDs. A publisher MUST give changed contract semantics a new version. Participants MUST pin schemas and the corresponding capability versions locally for all outstanding requests. A schema ID is a lookup key. Dereferencing a URI supplied by an unknown caller is outside discovery.
 
+The endpoint URL is an absolute URI interpreted by the advertised binding. The `gip.detached.v1` endpoint uses HTTPS. A custom binding defines the meaning of its own endpoint URI and the framing for exchanging packets. Receivers authenticate the signed domain identity independently of how the carrier addresses an endpoint.
+
 Purposes are exact accepted values. Effects list the possible application-level resource changes. An empty list requires a read-only operation. A query MUST declare an empty list. Protocol bookkeeping such as receipt and audit recording is independent of those changes. The relation kind is mandatory. Each listed evidence kind is required. Approval can be `none`, `required` or `conditional`. Conditional approval requires a positive local decision to waive or acquire approval. A domain MAY impose stricter conditions. All operations in this draft require idempotent handling by request identity.
 
 ## 3. Relations, evidence and authority
