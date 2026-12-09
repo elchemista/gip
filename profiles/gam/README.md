@@ -1,0 +1,7 @@
+# GAM and RIM integration design
+
+On outbound disclosure, a GAM adapter evaluates the proposed send under a source-domain Mandate. On inbound delivery, authenticate the peer, record the request and verify its evidence. Build a Candidate within the destination domain. A local admission and Act govern execution. A committed Act may support an outcome attestation scoped to the original request.
+
+If an application uses ExGAM.Interop, its outbound envelope carries a Candidate and its evidence closure. Its inbound validation can run inside authenticated ingress. Treat a validated foreign envelope as material for the destination review. The domain still supplies its own identity mapping, signature verification, relation check and execution decision. The GIP request and the ExGAM envelope are distinct document contracts. [ExGAM.Interop](https://github.com/elchemista/ex_gam/blob/main/lib/ex_gam/interop.ex) · [GAM specification](https://github.com/elchemista/gam/blob/main/SPECIFICATION.md)
+
+A RIM adapter maps the stable relationship and episode into the GIP ID and generation. It materializes an active local view only after processing confirmation under the bilateral agreement. Serialize closure against the local execution decision. A delayed confirmation for a closed generation has no authority over a later generation. [RIM manifesto](https://github.com/elchemista/rim/blob/master/MANIFESTO.md)
