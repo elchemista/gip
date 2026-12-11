@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
@@ -39,12 +40,29 @@ def service_card_conforms(card, manifest):
         (iface["protocol"], iface["transport"], iface.get("profile"), iface["url"])
         for iface in card["interfaces"]
     }
+    references = [card["manifest"]]
+    for iface in card["interfaces"]:
+        references.append(iface["url"])
+        if "schema" in iface:
+            references.append(iface["schema"])
     return (
         card["id"] == manifest["identity"]["id"]
         and len(advertised) == len(card["capabilities"])
         and advertised <= contracts
         and len(interfaces) == len(card["interfaces"])
+        and all(valid_service_reference(reference) for reference in references)
     )
+
+
+def valid_service_reference(reference):
+    try:
+        url = urlsplit(reference)
+        if not url.scheme:
+            return reference.startswith("/") and not reference.startswith("//")
+        port = url.port
+        return bool(url.hostname) and (port is None or 1 <= port <= 65535)
+    except ValueError:
+        return False
 
 
 def check():

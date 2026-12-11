@@ -75,6 +75,27 @@
     "valid": false
   },
   {
+    "name": "an endpoint must have a host even when it specifies a port",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/interfaces/0/url": "https://:443/gip"},
+    "valid": false
+  },
+  {
+    "name": "a manifest URL cannot specify port zero",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/manifest": "https://beta.example:0/gip-manifest"},
+    "valid": false
+  },
+  {
+    "name": "a schema URL cannot specify a port outside the TCP range",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/interfaces/2/schema": "https://beta.example:65536/openapi.json"},
+    "valid": false
+  },
+  {
     "name": "a manifest path cannot start with a network-path reference",
     "document": "profiles/service/example.json",
     "manifest": "examples/alpha-beta/manifest.json",

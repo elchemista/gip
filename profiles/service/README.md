@@ -35,7 +35,7 @@ Publish the card as `application/json` at `GET /.well-known/gip-service.json` on
 - `governance` provides optional descriptive claims about local authority, consent and auditability. The publisher MUST describe its deployed policy accurately. Discovery grants no invocation, admission or execution permission.
 - `interfaces` lists the enabled interfaces in the publisher's preference order. Consumers SHOULD select the first compatible interface that local policy permits. Each combination of `protocol`, `transport`, `profile` and `url` MUST occur at most once. Consumers MUST skip interfaces they cannot interpret.
 
-Resolve an origin-relative URL against the trusted card origin. For `websocket`, use `wss` with the same authority and path. Network URLs MUST have a host and MUST exclude credentials, query strings and fragments. A consumer MUST establish trust in any other origin before connecting or passing credentials, including during redirects. Endpoint discovery supplies addresses. Peer authentication and key provisioning still follow the selected binding and deployment policy.
+Resolve an origin-relative URL against the trusted card origin. For `websocket`, use `wss` with the same authority and path. Network URLs MUST have a host and MUST exclude credentials, query strings and fragments. An explicit port MUST be in the range 1 to 65535. A consumer MUST establish trust in any other origin before connecting or passing credentials, including during redirects. Endpoint discovery supplies addresses. Peer authentication and key provisioning still follow the selected binding and deployment policy.
 
 ## Interfaces
 
