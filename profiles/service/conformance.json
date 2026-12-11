@@ -1,0 +1,119 @@
+[
+  {
+    "name": "valid Service Card",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {},
+    "valid": true
+  },
+  {
+    "name": "a service can hide all capabilities from public discovery",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/capabilities": []},
+    "valid": true
+  },
+  {
+    "name": "a relative WebSocket path resolves against the card origin",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/interfaces/1/url": "/gip/ws"},
+    "valid": true
+  },
+  {
+    "name": "a card and manifest identify the same service",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/beta-gamma/manifest.json",
+    "set": {},
+    "valid": false
+  },
+  {
+    "name": "advertised versions must be present in the manifest",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/capabilities/0/version": "3.0"},
+    "valid": false
+  },
+  {
+    "name": "duplicate capability version cannot change its description",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {
+      "/capabilities": [
+        {"id": "capacity.search", "version": "1.0", "description": "Search capacity"},
+        {"id": "capacity.search", "version": "1.0", "description": "List available units"}
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "REST declares an OpenAPI document",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {
+      "/interfaces/2": {"protocol": "rest", "transport": "https", "url": "/services/api"}
+    },
+    "valid": false
+  },
+  {
+    "name": "duplicate interface identity cannot change its schema URL",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {
+      "/interfaces": [
+        {"protocol": "rest", "transport": "https", "url": "/services/api", "schema": "/services/api/openapi.json"},
+        {"protocol": "rest", "transport": "https", "url": "/services/api", "schema": "/openapi.json"}
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "an endpoint cannot contain credentials",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/interfaces/0/url": "https://someone@beta.example/gip"},
+    "valid": false
+  },
+  {
+    "name": "an endpoint must have a host even when it specifies a port",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/interfaces/0/url": "https://:443/gip"},
+    "valid": false
+  },
+  {
+    "name": "a manifest URL cannot specify port zero",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/manifest": "https://beta.example:0/gip-manifest"},
+    "valid": false
+  },
+  {
+    "name": "a schema URL cannot specify a port outside the TCP range",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/interfaces/2/schema": "https://beta.example:65536/openapi.json"},
+    "valid": false
+  },
+  {
+    "name": "a manifest path cannot start with a network-path reference",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/manifest": "//another.example/gip-manifest"},
+    "valid": false
+  },
+  {
+    "name": "MCP requires streamable HTTP",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/interfaces/3/transport": "stdio"},
+    "valid": false
+  },
+  {
+    "name": "a service card cannot advertise delegated execution authority",
+    "document": "profiles/service/example.json",
+    "manifest": "examples/alpha-beta/manifest.json",
+    "set": {"/governance/authority": "delegated"},
+    "valid": false
+  }
+]
