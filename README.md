@@ -14,6 +14,7 @@ GIP defines how one domain requests a capability from another and verifies the r
 | [Specification](SPECIFICATION.md) | The six primitives and the rules for identity, authority, replay and lifecycle |
 | [Manifesto](MANIFESTO.md) | The design commitments behind the protocol |
 | [Example manifest](examples/alpha-beta/manifest.json) | A capability, its input and output contracts, and its policy requirements |
+| [Governed Service Interface](profiles/service/README.md) | Service Card discovery and interface selection for governed capabilities |
 | [Bindings and profiles](profiles/README.md) | Signed messages over HTTP or WebSocket, OpenAPI discovery, MCP and Spectre |
 | [Lean model](lean/README.md) | The proofs, their assumptions and their relationship to the runtime |
 | [Conformance corpus](conformance/README.md) | Reusable fixtures for parser, signature and behavior checks |

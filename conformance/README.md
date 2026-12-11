@@ -6,6 +6,8 @@ Run `make check PYTHON=.venv/bin/python` from the repository root after installi
 
 Each entry in [structure.json](structure.json) starts with the document at a repository-relative path. Replace or add the values at the given JSON pointers in `set`, validate against the named core schema and compare the boolean to `valid`. The pointers in this corpus use unescaped property names and numeric array indexes. [check.py](check.py) also validates every complete example exchange and its capability payload contracts. It performs no network schema resolution.
 
+[Service Card vectors](../profiles/service/conformance.json) apply the same mutations and validate the optional card schema, interface and capability uniqueness, and consistency with the fixture manifest. The checks run as part of `make contracts`.
+
 ## Interaction vectors
 
 Each entry in [interactions.json](interactions.json) starts a fresh receiver for the Alpha–Beta example. Apply the optional shallow `patch` before serializing the request. Preserve those exact bytes throughout the case. Install the active relation, pin the advertised contracts and initialize the clock to 2029-01-01T00:00:00Z. For a well-formed locally addressed request, install a trusted positive review with approved status and the example evidence, scoped to the serialized bytes.

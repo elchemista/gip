@@ -1,5 +1,4 @@
 """Validate the GIP corpus against an offline Draft 2020-12 registry."""
-from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -8,6 +7,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
+SERVICE = ROOT / "profiles/service"
 
 
 def read(path):
@@ -20,11 +20,39 @@ def read(path):
     return json.loads(path.read_bytes(), object_pairs_hook=unique)
 
 
+def variant(case):
+    doc = read(ROOT / case["document"])
+    for pointer, value in case["set"].items():
+        parts = pointer[1:].split("/")
+        parent = doc
+        for part in parts[:-1]:
+            parent = parent[int(part)] if isinstance(parent, list) else parent[part]
+        key = int(parts[-1]) if isinstance(parent, list) else parts[-1]
+        parent[key] = value
+    return doc
+
+
+def service_card_conforms(card, manifest):
+    advertised = {(cap["id"], cap["version"]) for cap in card["capabilities"]}
+    contracts = {(cap["id"], cap["version"]) for cap in manifest["capabilities"]}
+    interfaces = {
+        (iface["protocol"], iface["transport"], iface.get("profile"), iface["url"])
+        for iface in card["interfaces"]
+    }
+    return (
+        card["id"] == manifest["identity"]["id"]
+        and len(advertised) == len(card["capabilities"])
+        and advertised <= contracts
+        and len(interfaces) == len(card["interfaces"])
+    )
+
+
 def check():
     core = {p.name.split(".")[0]: read(p) for p in (ROOT / "schemas").glob("*.json")}
+    service_card = read(SERVICE / "service-card.schema.json")
     schemas = list(core.values()) + [
         read(p) for p in (ROOT / "examples").rglob("*.schema.json")
-    ]
+    ] + [service_card]
     registry = Registry().with_resources(
         (s["$id"], Resource.from_contents(s)) for s in schemas
     )
@@ -66,16 +94,20 @@ def check():
 
     cases = read(ROOT / "conformance/structure.json")
     for case in cases:
-        doc = deepcopy(read(ROOT / case["document"]))
-        for pointer, value in case["set"].items():
-            parts = pointer[1:].split("/")
-            parent = doc
-            for part in parts[:-1]:
-                parent = parent[int(part)] if isinstance(parent, list) else parent[part]
-            key = int(parts[-1]) if isinstance(parent, list) else parts[-1]
-            parent[key] = value
-        assert validator(core[case["schema"]]).is_valid(doc) == case["valid"], case["name"]
-    print(f"{len(schemas)} schemas, {len(cases)} structural vectors and all example bindings passed.")
+        assert validator(core[case["schema"]]).is_valid(variant(case)) == case["valid"], case["name"]
+
+    service_cases = read(SERVICE / "conformance.json")
+    card_validator = validator(service_card)
+    for case in service_cases:
+        card = variant(case)
+        manifest = read(ROOT / case["manifest"])
+        valid = card_validator.is_valid(card) and service_card_conforms(card, manifest)
+        assert valid == case["valid"], case["name"]
+
+    print(
+        f"{len(schemas)} schemas, {len(cases)} structural vectors, "
+        f"{len(service_cases)} Service Card vectors and all example bindings passed."
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,24 @@
+{
+  "specification": "gip.service/0.1",
+  "id": "https://beta.example",
+  "name": "Domain Beta",
+  "description": "Capacity search and allocation",
+  "type": "platform",
+  "manifest": "/.well-known/gip-manifest",
+  "domains": ["capacity"],
+  "capabilities": [
+    {
+      "id": "capacity.search",
+      "version": "1.0",
+      "description": "List available units"
+    }
+  ],
+  "interfaces": [
+    {"protocol": "gip", "transport": "https", "url": "/gip"},
+    {"protocol": "gip", "transport": "websocket", "url": "wss://beta.example/gip/ws"},
+    {"protocol": "rest", "transport": "https", "url": "/services/api", "schema": "/services/api/openapi.json"},
+    {"protocol": "mcp", "transport": "streamable-http", "profile": "standard", "url": "/services/mcp"},
+    {"protocol": "mcp", "transport": "streamable-http", "profile": "kinetic", "url": "/semantic/mcp"}
+  ],
+  "governance": {"authority": "local", "consent": true, "auditable": true}
+}

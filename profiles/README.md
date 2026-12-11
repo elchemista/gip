@@ -2,6 +2,7 @@
 
 | Profile | Status and purpose |
 | --- | --- |
+| [Governed Service Interface](service/README.md) | Optional Service Card for discovery and governed REST and MCP interfaces. |
 | [Detached Ed25519](detached.md) | Implemented. Preserves exact bytes and authenticates requests, outcome retrievals and outcomes. |
 | [HTTP, OpenAPI and WebSocket](openapi/README.md) | Implemented. Publishes discovery documents and supports compatible packet frames over two network carriers. |
 | [Custom transports](https://github.com/elchemista/ex_gip/blob/main/guides/custom-transports.md) | Application-owned framing and delivery. A standalone gRPC adapter demonstrates the shared signed-packet boundary. |
