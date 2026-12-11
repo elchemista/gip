@@ -25,7 +25,7 @@ Resolve an origin-relative URL against the trusted card origin. For `websocket`,
 
 The native GIP interfaces use the signed protocol and its signed outcome retrieval. The OpenAPI document that describes native packets remains independently available where deployed. A REST `schema` describes capability operations and their input contracts. [Native HTTP, OpenAPI and WebSocket binding](../openapi/README.md)
 
-Other protocol or transport tokens can identify extensions. An extension defines its own interaction and status mapping. [A2A adapter design](../a2a/README.md), [Pulse adapter design](../pulse/README.md)
+Other protocol or transport tokens can identify extensions. An extension defines its own interaction and status mapping. [A2A message exchange](../a2a/README.md), [Pulse message exchange](../pulse/README.md)
 
 ## Adapter authority and lifecycle
 
