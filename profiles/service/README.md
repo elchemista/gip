@@ -2,6 +2,29 @@
 
 **Optional GIP 0.1 profile.** A Service Card lets applications, organizations and agents discover a governed service and choose a compatible interface. Each service publishes its own card and applies its own policy. A central directory is optional.
 
+## Try a service on your computer
+
+The card is the place to find a service's name, capability versions and
+contact addresses. The manifest describes the exact request and outcome
+contracts. To see the difference, compare the [example Service Card](example.json)
+with the [manifest it describes](../../examples/alpha-beta/manifest.json).
+The card advertises `capacity.search@1.0`. The manifest explains which input
+and output schemas it uses and which relationship and purpose the gateway checks.
+
+With `gip` and the ExGIP checkout side by side, run the Animalia demo from
+ExGIP. It uses a different example capability, `animals.report@1.0`.
+
+```sh
+cd ../ex_gip
+mix deps.get
+mix run examples/governed_service.exs
+```
+
+The demo reads the public card, sends a report using REST and waits for local
+approval. It uses MCP to read the outcome for the same request ID. Run
+`make reference` back in `gip` to exercise the sample against the reference
+implementation and check that its bundled card schema matches this profile.
+
 ## Discovery
 
 Publish the card as `application/json` at `GET /.well-known/gip-service.json` on the service origin. Validate it against the [Service Card schema](service-card.schema.json) with format assertions and the offline GIP schema catalog. [Example Service Card](example.json)
